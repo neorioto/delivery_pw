@@ -1,0 +1,23 @@
+Список изображений для блюд FoodExpress  
+Формат: slug-name.jpg или .webp  
+Все файлы располагаются в `server/public/images/menu/`
+
+=== Основные позиции каталога ===
+- avocado-bowl.jpg — Боул с лососем (Avocado Cafe)
+- thai-tofu-bowl.jpg — Тайский боул с тофу (Green City)
+- duck-ramen.jpg — Рамен с уткой (Sakura Street)
+- mushroom-risotto.jpg — Ризотто с грибами (La Provincia)
+- diablo-pizza.jpg — Пицца Дьябло (Pizza Fino)
+- bao-teriyaki.jpg — Бао с курицей терияки (Street Wok)
+- matcha-cheesecake.jpg — Чизкейк матча (Sweet Craft)
+- caramel-frappe.jpg — Карамельный фраппе (Beanery)
+- family-set.jpg — Сет «Семейный ужин» (Chef at Home)
+- vegan-pesto-pasta.jpg — Паста с песто (Urban Vegan)
+
+=== Дополнительные изображения для лендингов ===
+- catering-event.jpg — Иллюстрация кейтеринга/фуршета
+- tasting-tray.jpg — Дегустационный сет
+- promo-delivery.jpg — Курьер FoodExpress
+
+Если изображение отсутствует, фронтенд автоматически подменяет его на `/images/placeholder.svg`.
+

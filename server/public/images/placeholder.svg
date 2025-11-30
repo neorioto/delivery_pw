@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffe4c4;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#f4a261;stop-opacity:1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#grad)"/>
+  <text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle"
+        font-family="Segoe UI, sans-serif" font-size="72" fill="#ffffff" opacity="0.9">
+    FoodExpress
+  </text>
+  <text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle"
+        font-family="Segoe UI, sans-serif" font-size="32" fill="#ffffff" opacity="0.85">
+    Изображение блюда появится здесь
+  </text>
+</svg>
+

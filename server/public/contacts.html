@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты — FoodExpress</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <script>
+        (function () {
+            const theme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">🍽️ FoodExpress</a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="/catalog">Меню</a>
+                <a class="nav-link" href="/credit">Акции</a>
+                <a class="nav-link" href="/service">Кейтеринг</a>
+                <a class="nav-link active" href="/contacts">Контакты</a>
+                <a class="nav-link" href="/news">Новости</a>
+                <a class="nav-link manager-only" href="/stats" style="display:none;">Статистика</a>
+                <a class="nav-link manager-only" href="/requests" style="display:none;">Заявки</a>
+                <a class="nav-link admin-only" href="/users" style="display:none;">Пользователи</a>
+                <a class="nav-link" href="/chat">Чат</a>
+            </div>
+            <div class="navbar-nav ms-auto">
+                <button id="themeToggle" class="btn btn-outline-light ms-2 theme-toggle" aria-label="Переключить тему">
+                    <i class="bi bi-moon-fill"></i>
+                </button>
+                <div id="authSection">
+                    <a class="nav-link" href="/login">Вход</a>
+                    <a class="nav-link" href="/register">Регистрация</a>
+                </div>
+                <div id="userSection" style="display:none;">
+                    <span class="navbar-text me-3" id="userName"></span>
+                    <a class="nav-link" href="#" data-logout>Выход</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <section class="card border-0 shadow-sm mb-4">
+                    <div class="card-body">
+                        <span class="badge bg-primary mb-3">Расположение</span>
+                        <h2>Головной офис FoodExpress</h2>
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <p class="mb-1"><strong>📍 Адрес</strong></p>
+                                <p>г. Минск, ул. Зыбицкая, 9 (кампус FoodMarket)<br><small class="text-muted">Вход со двора, 3 этаж</small></p>
+                                <p class="mb-1"><strong>📞 Телефоны</strong></p>
+                                <p>+375 (44) 888-22-11 — круглосуточная поддержка<br>
+                                   +375 (29) 778-44-22 — корпоративные заказы<br>
+                                   +375 (25) 507-10-10 — партнёры и рестораны</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="mb-1"><strong>✉️ Email</strong></p>
+                                <p>support@foodexpress.by — служба поддержки<br>
+                                   catering@foodexpress.by — кейтеринг и дегустации<br>
+                                   partners@foodexpress.by — рестораны-партнёры</p>
+                                <p class="mb-1"><strong>🕒 Время работы</strong></p>
+                                <p>Пн–Вс: 08:00–23:00 (поддержка)<br>
+                                   Офис продаж: Пн–Пт 09:00–19:00</p>
+                            </div>
+                        </div>
+                        <div class="p-4 mt-3 bg-light rounded text-center">
+                            <p class="mb-1"><strong>Карта проезда</strong></p>
+                            <p class="text-muted mb-3">Мы скоро подключим интерактивную карту. Пока можно открыть маршрут во внешнем сервисе.</p>
+                            <button class="btn btn-outline-primary btn-sm" onclick="openMaps()">Открыть в Яндекс.Картах</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card border-0 shadow-sm mb-4">
+                    <div class="card-body">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <h5>Как добраться</h5>
+                                <p class="mb-2"><strong>🚇 Метро</strong><br>Станция «Немига», выход к ул. Зыбицкой (5 минут пешком)</p>
+                                <p class="mb-2"><strong>🚌 Общественный транспорт</strong><br>Остановки «Немига» и «Троицкое предместье» (автобусы 1, 19, 38; троллейбусы 5, 33)</p>
+                                <p class="mb-0"><strong>🚗 На автомобиле</strong><br>Парковка FoodMarket, первые 30 минут бесплатно.</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h5>Команда FoodExpress</h5>
+                                <p class="text-muted small">Список менеджеров и специалистов загрузится автоматически.</p>
+                                <div id="staffList" class="staff-list" style="max-height: 260px; overflow-y:auto;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h5>Быстрые ссылки</h5>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center gap-3">
+                                    <img id="qrCourier" alt="QR доставка" width="110" height="110" class="rounded border">
+                                    <div>
+                                        <strong>App Store / Google Play</strong>
+                                        <p class="small text-muted mb-2">Сканируйте, чтобы установить приложение FoodExpress.</p>
+                                        <button class="btn btn-outline-primary btn-sm" onclick="openStore()">Открыть магазин</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center gap-3">
+                                    <img id="qrWhatsApp" alt="QR WhatsApp" width="110" height="110" class="rounded border">
+                                    <div>
+                                        <strong>Чат с менеджером</strong>
+                                        <p class="small text-muted mb-2">Оперативные ответы по заказам и промо.</p>
+                                        <a class="btn btn-outline-success btn-sm" id="qrWhatsAppLink" target="_blank" rel="noopener">Написать в WhatsApp</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="sticky-top" style="top: 20px;">
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-body">
+                            <h5>Написать нам</h5>
+                            <form id="contactForm">
+                                <div class="mb-3">
+                                    <label class="form-label" for="contactName">Имя</label>
+                                    <input class="form-control" id="contactName" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="contactPhone">Телефон</label>
+                                    <input class="form-control" id="contactPhone" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="contactEmail">Email</label>
+                                    <input class="form-control" id="contactEmail" type="email">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="contactSubject">Тема</label>
+                                    <select class="form-select" id="contactSubject" required>
+                                        <option value="">Выберите тему</option>
+                                        <option value="order">Вопрос по заказу</option>
+                                        <option value="promo">Промо и бонусы</option>
+                                        <option value="catering">Кейтеринг</option>
+                                        <option value="partners">Партнёрство</option>
+                                        <option value="other">Другое</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="contactMessage">Сообщение</label>
+                                    <textarea class="form-control" id="contactMessage" rows="4" required></textarea>
+                                </div>
+                                <button class="btn btn-primary w-100" type="submit">Отправить</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5>Запрос на дегустацию</h5>
+                            <p class="text-muted small mb-3">Закажите сет для руководителей или команды, чтобы протестировать наши решения.</p>
+                            <form id="tastingForm">
+                                <div class="mb-3">
+                                    <label class="form-label" for="tastingDish">Название блюда / ресторана</label>
+                                    <input class="form-control" id="tastingDish" placeholder="Например, сет Avocado Cafe" required>
+                                </div>
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                        <label class="form-label" for="tastingDate">Дата</label>
+                                        <input type="date" class="form-control" id="tastingDate" required>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label" for="tastingTime">Время</label>
+                                        <input type="time" class="form-control" id="tastingTime" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3 mt-2">
+                                    <label class="form-label" for="tastingComment">Комментарий</label>
+                                    <textarea class="form-control" id="tastingComment" rows="2" placeholder="Количество гостей, ограничения и др."></textarea>
+                                </div>
+                                <button class="btn btn-success w-100" type="submit">Запросить дегустацию</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="card border-0 shadow-sm mt-4">
+            <div class="card-body">
+                <h5>Социальные сети</h5>
+                        <div class="d-flex flex-wrap gap-3">
+                    <a href="https://t.me/foodexpress_by" class="btn btn-outline-primary" target="_blank" rel="noopener" data-social="telegram"><i class="bi bi-telegram me-1"></i> Telegram</a>
+                    <a href="https://wa.me/375448882211" class="btn btn-outline-success" target="_blank" rel="noopener" data-social="whatsapp"><i class="bi bi-whatsapp me-1"></i> WhatsApp</a>
+                    <a href="https://www.instagram.com/foodexpress.by" class="btn btn-outline-danger" target="_blank" rel="noopener" data-social="instagram"><i class="bi bi-instagram me-1"></i> Instagram</a>
+                    <a href="https://www.youtube.com/@foodexpress" class="btn btn-outline-danger" target="_blank" rel="noopener" data-social="youtube"><i class="bi bi-youtube me-1"></i> YouTube</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-light mt-5 py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>FoodExpress</h5>
+                    <p>Мы объединяем лучшие рестораны города и помогаем людям есть вкусно каждый день.</p>
+                </div>
+                <div class="col-md-3">
+                    <h6>Разделы</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="/catalog" class="text-light">Меню</a></li>
+                        <li><a href="/service" class="text-light">Кейтеринг</a></li>
+                        <li><a href="/contacts" class="text-light">Поддержка</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6>Контакты</h6>
+                    <p class="mb-0">+375 (44) 888-22-11<br>support@foodexpress.by</p>
+                </div>
+            </div>
+            <hr class="my-4">
+            <p class="text-center mb-0">&copy; 2025 FoodExpress. Вкусно, быстро, без забот.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/theme.js"></script>
+    <script src="/js/app.js"></script>
+    <script src="/js/contacts.js"></script>
+</body>
+</html>
+

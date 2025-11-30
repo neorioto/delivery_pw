@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чат с менеджером - FoodExpress</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <script>
+        (function () {
+            const theme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">🍽️ FoodExpress</a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="/">Главная</a>
+                <a class="nav-link" href="/catalog">Меню</a>
+                <a class="nav-link" href="/credit">Акции</a>
+                <a class="nav-link" href="/service">Кейтеринг</a>
+                <a class="nav-link" href="/contacts">Контакты</a>
+                <a class="nav-link" href="/news">Новости</a>
+                <a class="nav-link manager-only" href="/stats" style="display: none;">Статистика</a>
+                <a class="nav-link manager-only" href="/requests" style="display: none;">Заявки</a>
+                <a class="nav-link admin-only" href="/users" style="display: none;">Пользователи</a>
+                <a class="nav-link active" href="/chat">Чат</a>
+            </div>
+            <div class="navbar-nav ms-auto">
+                <button id="themeToggle" class="btn btn-outline-light ms-2 theme-toggle" aria-label="Переключить тему">
+                    <i class="bi bi-moon-fill"></i>
+                </button>
+                <div id="authSection">
+                    <a class="nav-link" href="/login">Вход</a>
+                    <a class="nav-link" href="/register">Регистрация</a>
+                </div>
+                <div id="userSection" style="display: none;">
+                    <span class="navbar-text me-3" id="userName"></span>
+                    <a class="nav-link" href="#" data-logout>Выход</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mt-4">
+        <h2>Чат с менеджером</h2>
+        
+        <div class="alert alert-info mb-4">
+            <strong>Важно:</strong> Общайтесь с менеджерами по работе с ресторанами в реальном времени. Они помогут вам с выбором блюд, оформлением заказа, организацией кейтеринга и ответят на все вопросы.
+        </div>
+        
+        <div class="chat-container card">
+            <div class="card-body p-0">
+                <div class="row g-0">
+                    <!-- Список чатов -->
+                    <div class="col-md-4 border-end">
+                        <div class="p-3 border-bottom">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Ваши чаты</h5>
+                                <button class="btn btn-sm btn-primary" id="newChatBtn">
+                                    <i class="bi bi-plus-lg"></i> Новый чат
+                                </button>
+                            </div>
+                        </div>
+                        <div id="chatsList" class="chats-list p-3"></div>
+                    </div>
+                    
+                    <!-- Область сообщений -->
+                    <div class="col-md-8 d-flex flex-column" style="height: 600px;">
+                        <div class="p-3 border-bottom">
+                            <h5 id="currentChatName" class="mb-0">Выберите чат</h5>
+                            <div id="chatParticipants" class="text-muted small"></div>
+                        </div>
+                        
+                        <div id="messagesContainer" class="messages-container flex-grow-1 p-3"></div>
+                        
+                        <div id="typingIndicator" class="typing-indicator px-3" style="display: none;"></div>
+                        
+                        <div class="p-3 border-top">
+                            <div class="input-group">
+                                <input type="text" id="messageInput" class="form-control" 
+                                       placeholder="Введите сообщение..." disabled>
+                                <button class="btn btn-primary" id="sendMessageBtn" disabled>
+                                    <i class="bi bi-send"></i> Отправить
+                                </button>
+                            </div>
+                            <div class="mt-2 text-muted small">
+                                Нажмите Enter для отправки сообщения
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно для нового чата -->
+    <div class="modal fade" id="newChatModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content" data-animate="false">
+                <div class="modal-header">
+                    <h5 class="modal-title">Новый чат</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="groupChatToggle" class="form-check form-switch mb-3" style="display: none;">
+                        <input class="form-check-input" type="checkbox" id="groupChatMode">
+                        <label class="form-check-label" for="groupChatMode">
+                            Создать групповой чат
+                        </label>
+                    </div>
+                    <div class="mb-3" id="personalChatSection">
+                        <label class="form-label">Выберите менеджера</label>
+                        <div id="managersList" class="border rounded p-2" style="max-height: 200px; overflow-y: auto;"></div>
+                    </div>
+                    <div id="groupChatSection" style="display: none;">
+                        <div class="mb-3">
+                            <label class="form-label">Выберите клиентов</label>
+                            <div id="clientsList" class="border rounded p-2" style="max-height: 180px; overflow-y: auto;"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Добавить менеджеров</label>
+                            <div id="managersListGroup" class="border rounded p-2" style="max-height: 180px; overflow-y: auto;"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Название группового чата</label>
+                            <input type="text" class="form-control" id="groupChatName" placeholder="Например: Организация корпоративного обеда">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Тема чата</label>
+                        <input type="text" class="form-control" id="chatTopic" 
+                               placeholder="Например: Консультация по меню для банкета">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="button" class="btn btn-primary" id="confirmNewChat">Создать чат</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-light mt-5 py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>FoodExpress</h5>
+                    <p>Доставка еды из ресторанов в Минске и области с 2020 года.</p>
+                </div>
+                <div class="col-md-3">
+                    <h6>Быстрые ссылки</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="/catalog" class="text-light">Меню</a></li>
+                        <li><a href="/credit" class="text-light">Акции</a></li>
+                        <li><a href="/service" class="text-light">Кейтеринг</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6>Контакты</h6>
+                    <p>+375 (44) 888-22-11<br>support@foodexpress.by</p>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p>&copy; 2025 FoodExpress. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/theme.js"></script>
+    <script src="/js/app.js"></script>
+    <script src="/js/chats.js"></script>
+</body>
+</html>
+

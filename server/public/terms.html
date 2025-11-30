@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пользовательское соглашение — FoodExpress</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <script>
+        (function () {
+            const theme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">🍽️ FoodExpress</a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="/">Главная</a>
+                <a class="nav-link" href="/catalog">Меню</a>
+                <a class="nav-link" href="/credit">Акции</a>
+                <a class="nav-link" href="/service">Кейтеринг</a>
+                <a class="nav-link" href="/contacts">Контакты</a>
+                <a class="nav-link" href="/news">Новости</a>
+                <a class="nav-link manager-only" href="/stats" style="display:none;">Статистика</a>
+                <a class="nav-link manager-only" href="/requests" style="display:none;">Заявки</a>
+                <a class="nav-link admin-only" href="/users" style="display:none;">Пользователи</a>
+                <a class="nav-link" href="/chat">Чат</a>
+            </div>
+            <div class="navbar-nav ms-auto">
+                <button id="themeToggle" class="btn btn-outline-light ms-2 theme-toggle" aria-label="Переключить тему">
+                    <i class="bi bi-moon-fill"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mt-4 mb-5">
+        <div class="row">
+            <div class="col-lg-10 col-xl-8">
+                <span class="badge bg-secondary-subtle text-secondary mb-3">Версия 2.0 от 20.02.2025</span>
+                <h1 class="mb-4">Условия использования сервиса FoodExpress</h1>
+                <p class="lead text-muted mb-5">Соглашение регулирует доставку блюд, промо-подписки и корпоративный кейтеринг.</p>
+
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="h5">1. Общие положения</h3>
+                        <p>FoodExpress — это онлайн-сервис, объединяющий рестораны, курьерскую доставку и корпоративные программы питания. Регистрируясь и оформляя заказ, вы подтверждаете согласие с условиями.</p>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="h5">2. Учётная запись и доступ</h3>
+                        <ul>
+                            <li>Пользователь обязан указать корректные контактные данные для доставки.</li>
+                            <li>Менеджеры ресторанов получают доступ к рабочим кабинетам только после проверки FoodExpress.</li>
+                            <li>Логин и пароль нельзя передавать третьим лицам. При подозрении на взлом обратитесь в поддержку.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="h5">3. Оформление заказов</h3>
+                        <p>FoodExpress агрегирует меню партнёров: мы передаём заказ в ресторан, контролируем упаковку и доставку. Ответственность за качество блюда несёт ресторан, за логистику — FoodExpress и наши курьеры.</p>
+                        <p>Заказы можно отменить до момента, пока ресторан не подтвердил готовку. После подтверждения взимается 100% стоимости (за исключением гарантийных случаев).</p>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="h5">4. Подписки и корпоративные пакеты</h3>
+                        <p>Условия подписок FoodExpress Plus и корпоративных планов указаны в разделе «Акции». Оплата возможна картой, безналичным переводом и через электронный счёт. Нарушение сроков оплаты может ограничить доступ к скидкам и бонусам.</p>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="h5">5. Интеллектуальная собственность</h3>
+                        <p>Все материалы (тексты, интерфейсы, фотографии, логотипы) являются собственностью FoodExpress или используются по лицензии. Копирование разрешается только с письменного согласия.</p>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="h5">6. Ограничение ответственности</h3>
+                        <p>Сервис работает «как есть». FoodExpress не несёт ответственность за задержки, вызванные форс-мажором, отключением связи или действиями партнёров. В спорных ситуациях мы всегда возвращаем средства или оформляем повторную доставку.</p>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="h5">7. Изменение условий</h3>
+                        <p>Мы можем обновлять условия, чтобы отражать изменения законодательства и сервиса. Актуальная версия всегда опубликована на этой странице. Если обновления существенные — уведомляем пользователей по email.</p>
+                    </div>
+                </div>
+
+                <div class="alert alert-light border mt-4">
+                    <p class="mb-1">По вопросам соглашения пишите на <a href="mailto:legal@foodexpress.by">legal@foodexpress.by</a>.</p>
+                    <p class="mb-0">Используя FoodExpress, вы подтверждаете согласие с условиями.</p>
+                </div>
+                <a href="/" class="btn btn-primary mt-3">Вернуться на главную</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-light mt-5 py-4">
+        <div class="container text-center">
+            <p>&copy; 2025 FoodExpress. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/theme.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
+

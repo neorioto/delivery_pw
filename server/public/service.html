@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кейтеринг и корпоративное питание — FoodExpress</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <script>
+        (function () {
+            const theme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">🍽️ FoodExpress</a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="/catalog">Меню</a>
+                <a class="nav-link" href="/credit">Акции</a>
+                <a class="nav-link active" href="/service">Кейтеринг</a>
+                <a class="nav-link" href="/contacts">Контакты</a>
+                <a class="nav-link" href="/news">Новости</a>
+                <a class="nav-link manager-only" href="/stats" style="display:none;">Статистика</a>
+                <a class="nav-link manager-only" href="/requests" style="display:none;">Заявки</a>
+                <a class="nav-link admin-only" href="/users" style="display:none;">Пользователи</a>
+                <a class="nav-link" href="/chat">Чат</a>
+            </div>
+            <div class="navbar-nav ms-auto">
+                <button id="themeToggle" class="btn btn-outline-light ms-2 theme-toggle" aria-label="Переключить тему">
+                    <i class="bi bi-moon-fill"></i>
+                </button>
+                <div id="authSection">
+                    <a class="nav-link" href="/login">Вход</a>
+                    <a class="nav-link" href="/register">Регистрация</a>
+                </div>
+                <div id="userSection" style="display:none;">
+                    <span class="navbar-text me-3" id="userName"></span>
+                    <a class="nav-link" href="#" data-logout>Выход</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4">
+        <section class="mb-4">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <p class="text-uppercase text-muted mb-1 small">FoodExpress Catering</p>
+                    <h1 class="display-5 fw-bold mb-3">Кейтеринг, дегустации и корпоративное питание «под ключ»</h1>
+                    <p class="lead text-muted">Организуем доставку блюд из партнёрских ресторанов, подберём дегустационные сеты и проведём мероприятие любого масштаба — от камерного бизнес-завтрака до фуршета на 400 гостей.</p>
+                    <ul class="list-unstyled mt-3 text-muted">
+                        <li class="mb-2"><i class="bi bi-check2-circle text-success me-2"></i>Подтверждаем заказ в течение часа</li>
+                        <li class="mb-2"><i class="bi bi-check2-circle text-success me-2"></i>Меню под бюджет, аллергенные ограничения и формат события</li>
+                        <li class="mb-2"><i class="bi bi-check2-circle text-success me-2"></i>Доставка и обслуживание на нескольких площадках одновременно</li>
+                    </ul>
+                </div>
+                <div class="col-lg-5">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Гарантии FoodExpress</h5>
+                            <p class="small text-muted mb-3">Средний рейтинг кейтеринг-заказов — 4.9. Менеджер сопровождает заказ на всех этапах.</p>
+                            <ul class="list-unstyled small mb-0">
+                                <li class="mb-2"><i class="bi bi-person-lines-fill text-primary me-2"></i>Личный менеджер 24/7</li>
+                                <li class="mb-2"><i class="bi bi-bag-heart text-primary me-2"></i>Эко-упаковка и фирменные сервировки</li>
+                                <li class="mb-2"><i class="bi bi-truck text-primary me-2"></i>Трекинг курьера и SMS-оповещения</li>
+                                <li><i class="bi bi-file-earmark-text text-primary me-2"></i>Договор, закрывающие документы и НДС</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="card h-100 shadow-sm text-center border-0">
+                    <div class="card-body">
+                        <i class="bi bi-people fs-1 text-primary mb-3"></i>
+                        <h6 class="fw-bold">Корпоративы и тимбилдинги</h6>
+                        <p class="small text-muted mb-0">Фуршеты и дегустации прямо в офисе или на площадке клиента.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 shadow-sm text-center border-0">
+                    <div class="card-body">
+                        <i class="bi bi-building fs-1 text-primary mb-3"></i>
+                        <h6 class="fw-bold">B2B-встречи</h6>
+                        <p class="small text-muted mb-0">Бизнес-завтраки, кофе-брейки и экспресс-ланчи.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 shadow-sm text-center border-0">
+                    <div class="card-body">
+                        <i class="bi bi-star fs-1 text-primary mb-3"></i>
+                        <h6 class="fw-bold">PR и дегустации</h6>
+                        <p class="small text-muted mb-0">Сеты для презентаций брендов и запусков новых блюд.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 shadow-sm text-center border-0">
+                    <div class="card-body">
+                        <i class="bi bi-bag-check fs-1 text-primary mb-3"></i>
+                        <h6 class="fw-bold">Регулярные поставки</h6>
+                        <p class="small text-muted mb-0">Питание для офисов и производственных смен «по расписанию».</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Заявка на кейтеринг</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="cateringForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Контактное лицо *</label>
+                                    <input type="text" class="form-control" id="cateringName" placeholder="Александр Петров" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Телефон *</label>
+                                    <input type="tel" class="form-control" id="cateringPhone" placeholder="+375 (44) 000-00-00" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Компания / подразделение</label>
+                                    <input type="text" class="form-control" id="cateringCompany" placeholder="FoodExpress HQ">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Формат мероприятия *</label>
+                                    <select class="form-select" id="cateringEventType" required>
+                                        <option value="">Выберите формат</option>
+                                        <option value="Бизнес-завтрак">Бизнес-завтрак</option>
+                                        <option value="Встреча руководителей">Встреча руководителей</option>
+                                        <option value="Презентация / PR">Презентация / PR запуск</option>
+                                        <option value="Корпоративный фуршет">Корпоративный фуршет</option>
+                                        <option value="Тимбилдинг / семейный день">Тимбилдинг / семейный день</option>
+                                        <option value="Дегустация">Дегустация меню</option>
+                                        <option value="Другая активность">Другая активность</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Количество гостей *</label>
+                                    <input type="number" class="form-control" id="cateringGuests" min="1" max="2000" placeholder="50" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Тип сервиса *</label>
+                                    <select class="form-select" id="cateringServiceType" required>
+                                        <option value="">Выберите опцию</option>
+                                        <option value="breakfast">Бизнес-завтрак</option>
+                                        <option value="lunch">Бокс-ланчи / обед</option>
+                                        <option value="dinner">Вечернее меню</option>
+                                        <option value="coffee_break">Кофе-брейк</option>
+                                        <option value="cocktail">Коктейль / фуршет</option>
+                                        <option value="buffet">Шведский стол</option>
+                                        <option value="tasting">Дегустационный сет</option>
+                                        <option value="other">Индивидуально</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Желаемая дата *</label>
+                                    <input type="date" class="form-control" id="cateringDate" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Окно доставки *</label>
+                                    <select class="form-select" id="cateringTime" required>
+                                        <option value="">Выберите время</option>
+                                        <option value="09:00">09:00 – 10:30</option>
+                                        <option value="11:00">11:00 – 12:30</option>
+                                        <option value="13:00">13:00 – 14:30</option>
+                                        <option value="15:00">15:00 – 16:30</option>
+                                        <option value="17:00">17:00 – 18:30</option>
+                                        <option value="19:00">19:00 – 20:30</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Пожелания к меню</label>
+                                    <textarea class="form-control" id="cateringMenu" rows="2" placeholder="Нужна веган-станция, без орехов и глютена..."></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Комментарий для менеджера</label>
+                                    <textarea class="form-control" id="cateringComments" rows="3" placeholder="Опишите сценарий мероприятия или ограничения по бюджету."></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" id="cateringUrgent">
+                                        <label class="form-check-label" for="cateringUrgent">Нужна срочная доставка / сегодня</label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                                        <i class="bi bi-calendar-check me-2"></i>Отправить заявку
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Связь с менеджером</h5>
+                        <p class="mb-1"><strong>Телефон:</strong> +375 (44) 888-22-11</p>
+                        <p class="mb-1"><strong>Email:</strong> catering@foodexpress.by</p>
+                        <p class="mb-0"><strong>Часы:</strong> ежедневно 08:00 — 23:00</p>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">FAQ</h5>
+                        <div class="accordion" id="cateringAccordion">
+                            <div class="accordion-item">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    Как быстро подтверждаете заказ?
+                                </button>
+                                <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#cateringAccordion">
+                                    <div class="accordion-body small">В течение часа после заявки менеджер уточнит детали и закрепит команду.</div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    Можно ли дегустацию «на завтра»?
+                                </button>
+                                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#cateringAccordion">
+                                    <div class="accordion-body small">Да, при наличии свободной команды мы соглашаем дегустацию за 24 часа.</div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    Работаете ли вы с эко-упаковкой?
+                                </button>
+                                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#cateringAccordion">
+                                    <div class="accordion-body small">Используем эко-наборы и можем предоставить многоразовую посуду с персоналом.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Мои заявки</h5>
+                        <div id="cateringRequestsList" class="small text-muted">
+                            <p class="mb-0">Авторизуйтесь, чтобы видеть историю запросов.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-5 manager-only" id="cateringAdminPanel" style="display:none;">
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Заявки клиентов на кейтеринг</h5>
+                <span class="badge bg-light text-dark" id="cateringAdminCount">0</span>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle" id="cateringRequestsTable">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Клиент</th>
+                                <th>Формат / гости</th>
+                                <th>Дата и время</th>
+                                <th>Сервис</th>
+                                <th>Статус</th>
+                                <th>Комментарии</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="6" class="text-center text-muted">Нет активных заявок</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-light mt-5 py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>FoodExpress</h5>
+                    <p>Доставляем еду из ресторанов и сопровождаем корпоративные события с 2014 года.</p>
+                </div>
+                <div class="col-md-3">
+                    <h6>Разделы</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="/catalog" class="text-light">Меню</a></li>
+                        <li><a href="/service" class="text-light">Кейтеринг</a></li>
+                        <li><a href="/contacts" class="text-light">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6>Контакты</h6>
+                    <p class="mb-0">+375 (44) 888-22-11<br>support@foodexpress.by</p>
+                </div>
+            </div>
+            <hr class="my-4">
+            <p class="text-center mb-0">&copy; 2025 FoodExpress. Вкусно и вовремя.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/theme.js"></script>
+    <script src="/js/app.js"></script>
+    <script src="/js/service.js"></script>
+</body>
+</html>
+

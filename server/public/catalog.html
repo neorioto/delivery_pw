@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Меню ресторанов — FoodExpress</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script>
+        (function () {
+            const theme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">🍽️ FoodExpress</a>
+            <div class="navbar-nav">
+                <a class="nav-link active" href="/catalog">Меню</a>
+                <a class="nav-link" href="/credit">Промо</a>
+                <a class="nav-link" href="/service">Кейтеринг</a>
+                <a class="nav-link" href="/contacts">Контакты</a>
+                <a class="nav-link" href="/news">Новости</a>
+                <a class="nav-link manager-only" href="/stats" style="display:none;">Статистика</a>
+                <a class="nav-link manager-only" href="/requests" style="display:none;">Заявки</a>
+                <a class="nav-link admin-only" href="/users" style="display:none;">Пользователи</a>
+                <a class="nav-link" href="/chat">Чат</a>
+            </div>
+            <div class="navbar-nav ms-auto">
+                <button id="themeToggle" class="btn btn-outline-light ms-2 theme-toggle" aria-label="Переключить тему">
+                    <i class="bi bi-moon-fill"></i>
+                </button>
+                <div id="authSection">
+                    <a class="nav-link" href="/login">Вход</a>
+                    <a class="nav-link" href="/register">Регистрация</a>
+                </div>
+                <div id="userSection" style="display:none;">
+                    <span class="navbar-text me-3" id="userName"></span>
+                    <a class="nav-link" href="#" data-logout>Выход</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <p class="text-muted mb-1 text-uppercase small">FoodExpress</p>
+                <h2 class="mb-0">Меню ресторанов и dark kitchen</h2>
+            </div>
+            <div class="d-flex align-items-center">
+                <span class="me-2">В подборке:</span>
+                <span id="menuCount" class="badge bg-primary fs-6">0</span>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label">Ресторан</label>
+                        <select id="filterRestaurant" class="form-select">
+                            <option value="all">Все партнёры</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Категория</label>
+                        <select id="filterCategory" class="form-select">
+                            <option value="all">Любая</option>
+                            <option value="Боулы">Боулы</option>
+                            <option value="Супы">Супы</option>
+                            <option value="Горячее">Горячее</option>
+                            <option value="Бургеры">Бургеры</option>
+                            <option value="Салаты">Салаты</option>
+                            <option value="Закуски">Закуски</option>
+                            <option value="Сеты">Сеты</option>
+                            <option value="Десерты">Десерты</option>
+                            <option value="Напитки">Напитки</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Кухня</label>
+                        <select id="filterCuisine" class="form-select">
+                            <option value="all">Любая</option>
+                            <option value="Европейская">Европейская</option>
+                            <option value="Итальянская">Итальянская</option>
+                            <option value="Японская">Японская</option>
+                            <option value="Тайская">Тайская</option>
+                            <option value="Американская">Американская</option>
+                            <option value="Средиземноморская">Средиземноморская</option>
+                            <option value="Индийская">Индийская</option>
+                            <option value="Авторская">Авторская</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Острота</label>
+                        <select id="filterSpice" class="form-select">
+                            <option value="all">Любая</option>
+                            <option value="Неострый">Неострые</option>
+                            <option value="Мягкая">Лёгкая</option>
+                            <option value="Средне-острая">Средне-острые</option>
+                            <option value="Острая">Острые</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Минимум, BYN</label>
+                        <input type="number" id="filterMinPrice" class="form-control" placeholder="0" />
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Максимум, BYN</label>
+                        <input type="number" id="filterMaxPrice" class="form-control" placeholder="100" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Сортировка</label>
+                        <select id="filterSort" class="form-select">
+                            <option value="newest">Недавно добавлено</option>
+                            <option value="price_asc">Сначала дешевле</option>
+                            <option value="price_desc">Сначала дороже</option>
+                            <option value="prep_time">Быстрая готовность</option>
+                            <option value="popular">Популярные</option>
+                        </select>
+                    </div>
+                    <div class="col-12 d-flex gap-2 mt-2">
+                        <button id="applyFilters" class="btn btn-primary">
+                            <i class="bi bi-funnel"></i> Применить фильтры
+                        </button>
+                        <button id="resetFilters" class="btn btn-outline-secondary">
+                            Сбросить
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-info d-flex align-items-center mb-4">
+            <i class="bi bi-lightning-charge me-2"></i>
+            <span>Закажите дегустацию или общий заказ для офиса — менеджер подберёт ресторан и согласует доставку.</span>
+        </div>
+
+        <div id="loadingIndicator" class="text-center py-5" style="display:none;">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Загрузка...</span>
+            </div>
+            <p class="mt-2">Обновляем меню ресторанов...</p>
+        </div>
+
+        <div id="menuContainer" class="row g-4"></div>
+
+        <div id="paginationContainer" class="mt-4" style="display:none;"></div>
+
+        <div id="noItemsFound" class="text-center py-5" style="display:none;">
+            <h4>Ничего не нашли</h4>
+            <p class="text-muted">
+                Попробуйте изменить фильтры или <a href="/contacts">напишите менеджеру</a>, мы подготовим персональную
+                подборку.
+            </p>
+        </div>
+    </main>
+
+    <div class="modal fade" id="menuItemModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="menuModalTitle">Блюдо</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="menuModalBody"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                    <button type="button" class="btn btn-success" id="modalOrderButton">Добавить в заказ</button>
+                    <button type="button" class="btn btn-outline-primary" id="modalChatButton">Связаться с менеджером</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="orderModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable" style="max-height: 90vh;">
+            <div class="modal-content" style="display: flex; flex-direction: column; max-height: 90vh;">
+                <form id="orderForm" novalidate style="display: flex; flex-direction: column; height: 100%;">
+                    <div class="modal-header" style="flex-shrink: 0;">
+                        <h5 class="modal-title">Оформление доставки</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body" style="overflow-y: auto; flex: 1 1 auto;">
+                        <div id="orderItemPreview" class="mb-4"></div>
+                        <input type="hidden" id="orderMenuItemId" />
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Имя и фамилия<span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="orderFullName" minlength="3" maxlength="100" required />
+                                <div class="invalid-feedback">Укажите имя</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Телефон<span class="text-danger">*</span></label>
+                                <input type="tel" class="form-control" id="orderPhone" placeholder="+375 (44) 000-00-00"
+                                    pattern="^\+?375[\s-]?(?:\(?(17|25|29|33|44)\)?)[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}$" required />
+                                <div class="invalid-feedback">Введите белорусский номер</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email<span class="text-danger">*</span></label>
+                                <input type="email" class="form-control" id="orderEmail" placeholder="you@example.by" required />
+                                <div class="invalid-feedback">Проверяем формат email</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Способ оплаты</label>
+                                <select id="orderPaymentMethod" class="form-select" required>
+                                    <option value="card">Банковская карта</option>
+                                    <option value="cash">Наличные курьеру</option>
+                                    <option value="apple-pay">Apple Pay</option>
+                                    <option value="google-pay">Google Pay</option>
+                                    <option value="corporate">Корпоративный счёт</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Адрес доставки<span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="orderAddress" placeholder="г. Минск, ул. Ленина, 1" minlength="10" required />
+                                <div class="invalid-feedback">Укажите полный адрес</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Окно доставки</label>
+                                <input type="text" class="form-control" id="orderDeliverySlot" placeholder="Сегодня, 18:00–19:00" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Количество</label>
+                                <input type="number" class="form-control" id="orderQuantity" min="1" max="50" value="1" />
+                            </div>
+                            <div class="col-md-9">
+                                <label class="form-label">Дополнительно</label>
+                                <div class="d-flex flex-wrap gap-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="extraExpress" value="express_delivery" />
+                                        <label class="form-check-label" for="extraExpress">Экспресс-доставка (+6 BYN)</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="extraCutlery" value="cutlery" />
+                                        <label class="form-check-label" for="extraCutlery">Приборы (+1 BYN/порция)</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="extraEco" value="eco_packaging" />
+                                        <label class="form-check-label" for="extraEco">Эко-упаковка (+0.8 BYN/порция)</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Комментарий</label>
+                                <textarea class="form-control" id="orderComment" rows="3" placeholder="Например, без лука или передать на ресепшен."></textarea>
+                            </div>
+                            <div class="col-12">
+                                <div class="card border-primary">
+                                    <div class="card-body d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <strong>Базовая стоимость:</strong>
+                                            <div class="text-muted small" id="orderBasePrice">0 BYN</div>
+                                        </div>
+                                        <div class="text-end">
+                                            <strong>Итого к оплате:</strong>
+                                            <div class="h4 text-primary mb-0" id="orderTotalPrice">0 BYN</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="orderFormError" class="alert alert-danger d-none"></div>
+                        </div>
+                    </div>
+                    <div class="modal-footer" style="flex-shrink: 0; border-top: 2px solid #dee2e6; padding: 1rem; background-color: #f8f9fa;">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Отмена</button>
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="bi bi-check-circle"></i> Подтвердить заказ
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <section class="container mt-5" id="myOrdersSection" style="display:none;">
+        <div class="card">
+            <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Мои заказы</h5>
+                <span class="badge bg-primary" id="ordersCount">0</span>
+            </div>
+            <div class="card-body" id="myOrdersList">
+                <p class="text-muted mb-0">Оформите первый заказ, чтобы отслеживать статус доставки.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-light mt-5 py-4">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <h5>FoodExpress</h5>
+                    <p>Доставляем блюда из любимых ресторанов и управляем корпоративным питанием в Минске и области.</p>
+                </div>
+                <div class="col-md-3">
+                    <h6>Навигация</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="/catalog" class="text-light">Меню</a></li>
+                        <li><a href="/service" class="text-light">Кейтеринг</a></li>
+                        <li><a href="/contacts" class="text-light">Поддержка</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6>Контакты</h6>
+                    <p>+375 (44) 888-22-11<br />support@foodexpress.by</p>
+                </div>
+            </div>
+            <hr class="my-4" />
+            <p class="text-center mb-0">&copy; 2025 FoodExpress. Вкусная доставка без компромиссов.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/theme.js"></script>
+    <script src="/js/app.js"></script>
+    <script src="/js/catalog.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заявки клиентов — FoodExpress</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <script>
+        (function () {
+            const theme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">🍽️ FoodExpress</a>
+            <div class="navbar-nav">
+                <a class="nav-link" href="/">Главная</a>
+                <a class="nav-link" href="/catalog">Меню</a>
+                <a class="nav-link" href="/credit">Акции</a>
+                <a class="nav-link" href="/service">Кейтеринг</a>
+                <a class="nav-link" href="/contacts">Контакты</a>
+                <a class="nav-link" href="/news">Новости</a>
+                <a class="nav-link manager-only" href="/stats" style="display:none;">Статистика</a>
+                <a class="nav-link manager-only active" href="/requests" style="display:none;">Заявки</a>
+                <a class="nav-link admin-only" href="/users" style="display:none;">Пользователи</a>
+                <a class="nav-link" href="/chat">Чат</a>
+            </div>
+            <div class="navbar-nav ms-auto">
+                <button id="themeToggle" class="btn btn-outline-light ms-2 theme-toggle" aria-label="Переключить тему">
+                    <i class="bi bi-moon-fill"></i>
+                </button>
+                <div id="authSection">
+                    <a class="nav-link" href="/login">Вход</a>
+                    <a class="nav-link" href="/register">Регистрация</a>
+                </div>
+                <div id="userSection" style="display:none;">
+                    <span class="navbar-text me-3" id="userName"></span>
+                    <a class="nav-link" href="#" data-logout>Выход</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <div>
+                <p class="text-muted mb-1">Отдел работы с ресторанами и клиентами</p>
+                <h2 class="mb-0">Заявки FoodExpress</h2>
+            </div>
+            <button class="btn btn-primary" id="refreshBtn">
+                <i class="bi bi-arrow-clockwise me-2"></i>Обновить
+            </button>
+        </div>
+
+        <div class="alert alert-info">
+            <strong>Важно:</strong> доступ к панели заявок есть только у менеджеров и администраторов FoodExpress.
+        </div>
+
+        <ul class="nav nav-tabs mb-4" id="requestsTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact-requests" type="button" role="tab">
+                    Обращения клиентов <span class="badge bg-primary" id="contactCount">0</span>
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="testdrive-tab" data-bs-toggle="tab" data-bs-target="#testdrive-requests" type="button" role="tab">
+                    Заявки на дегустацию <span class="badge bg-success" id="testdriveCount">0</span>
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="orders-tab" data-bs-toggle="tab" data-bs-target="#orders-requests" type="button" role="tab">
+                    Заказы FoodExpress <span class="badge bg-warning" id="ordersCount">0</span>
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="requestsTabContent">
+            <div class="tab-pane fade show active" id="contact-requests" role="tabpanel">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Обращения и вопросы</h5>
+                        <div class="btn-group btn-group-sm" role="group">
+                            <button type="button" class="btn btn-outline-secondary active" data-filter="all">Все</button>
+                            <button type="button" class="btn btn-outline-secondary" data-filter="new">Новые</button>
+                            <button type="button" class="btn btn-outline-secondary" data-filter="in_progress">В работе</button>
+                            <button type="button" class="btn btn-outline-secondary" data-filter="resolved">Решено</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="contactRequestsList" class="requests-list">
+                            <div class="text-center py-5">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Загрузка...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="orders-requests" role="tabpanel">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Заказы из меню</h5>
+                        <div class="btn-group btn-group-sm" role="group">
+                            <button type="button" class="btn btn-outline-secondary active" data-filter="all">Все</button>
+                            <button type="button" class="btn btn-outline-secondary" data-filter="pending">Ожидают</button>
+                            <button type="button" class="btn btn-outline-secondary" data-filter="approved">Подтверждены</button>
+                            <button type="button" class="btn btn-outline-secondary" data-filter="rejected">Отклонены</button>
+                            <button type="button" class="btn btn-outline-secondary" data-filter="completed">Доставлены</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="ordersList" class="requests-list">
+                            <div class="text-center py-5">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Загрузка...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="testdrive-requests" role="tabpanel">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Заявки на дегустацию блюд</h5>
+                        <div class="btn-group btn-group-sm" role="group">
+                            <button type="button" class="btn btn-outline-secondary active" data-filter-td="all">Все</button>
+                            <button type="button" class="btn btn-outline-secondary" data-filter-td="pending">Ожидают</button>
+                            <button type="button" class="btn btn-outline-secondary" data-filter-td="confirmed">Подтверждены</button>
+                            <button type="button" class="btn btn-outline-secondary" data-filter-td="completed">Завершены</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="testDriveRequestsList" class="requests-list">
+                            <div class="text-center py-5">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Загрузка...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-light mt-5 py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>FoodExpress</h5>
+                    <p>Ваш партнёр по доставке блюд и корпоративному питанию.</p>
+                </div>
+                <div class="col-md-3">
+                    <h6>Сервисы</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="/catalog" class="text-light">Меню</a></li>
+                        <li><a href="/credit" class="text-light">Акции и подписки</a></li>
+                        <li><a href="/service" class="text-light">Кейтеринг</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6>Контакты</h6>
+                    <p>+375 (44) 888-22-11<br>support@foodexpress.by</p>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p>&copy; 2025 FoodExpress. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/theme.js"></script>
+    <script src="/js/app.js"></script>
+    <script src="/js/requests.js"></script>
+</body>
+</html>
+
